@@ -5,3 +5,6 @@ _site
 vendor
 .bundle
 .vscode
+.qoder
+.DS_Store
+Gemfile.lock

@@ -1,0 +1,141 @@
+// ---------------------------------------------------------------------------
+// Page-level components shared by About, Experience, Publications and Blog:
+// page titles, the blog index list, CV entries, post bodies and the 404 page.
+// ---------------------------------------------------------------------------
+
+// The first element of any page sits flush under the header.
+.site-main .wrapper > :first-child {
+  margin-top: 0;
+}
+
+.page-title,
+.post-title {
+  font-size: $page-title-size;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  margin: 0 0 $spacing-unit * 0.35;
+}
+
+.page-header,
+.post-header {
+  margin-bottom: $spacing-unit * 1.1;
+}
+
+// ---------------------------------------------------------------------------
+// Home page sections (AWARD / NEWS / SELECTED PUBLICATIONS)
+// ---------------------------------------------------------------------------
+.home h2 {
+  margin-top: $spacing-unit * 1.5;
+  margin-bottom: $spacing-unit * 0.45;
+}
+
+.home li {
+  margin-bottom: 6px;
+}
+
+// ---------------------------------------------------------------------------
+// Blog index
+// ---------------------------------------------------------------------------
+.blog-list {
+  list-style: none;
+  margin: 0;
+}
+
+.blog-list li {
+  display: flex;
+  align-items: baseline;
+  gap: $spacing-unit * 0.7;
+  padding: 12px 0;
+}
+
+.blog-date {
+  flex: 0 0 auto;
+  font-size: 0.88em;
+  font-variant-numeric: tabular-nums;
+}
+
+.blog-title {
+  font-size: 1.02em;
+}
+
+@include media-query($on-mobile) {
+  .blog-list li {
+    flex-direction: column;
+    gap: 1px;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// CV entries (Experience)
+// ---------------------------------------------------------------------------
+.cv-entry {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: $spacing-unit;
+  padding: 14px 0;
+}
+
+.cv-body {
+  min-width: 0;
+}
+
+.cv-role {
+  margin-bottom: 2px;
+}
+
+.cv-org {
+  font-size: 0.97em;
+  margin-bottom: 0;
+}
+
+.cv-date {
+  flex: 0 0 auto;
+  font-size: 0.88em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@include media-query($on-mobile) {
+  .cv-entry {
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .cv-date {
+    white-space: normal;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Single post
+// ---------------------------------------------------------------------------
+.post-date {
+  font-size: 0.92em;
+  margin-bottom: 0;
+}
+
+.post-content h2 {
+  margin-top: $spacing-unit * 1.6;
+}
+
+.post-content h3 {
+  margin-top: $spacing-unit * 1.4;
+}
+
+// ---------------------------------------------------------------------------
+// 404
+// ---------------------------------------------------------------------------
+.not-found {
+  text-align: center;
+  padding: $spacing-unit * 3 0;
+
+  h1 {
+    font-size: 64px;
+    margin: 0 0 $spacing-unit * 0.4;
+  }
+
+  p {
+    margin-bottom: $spacing-unit * 0.4;
+  }
+}

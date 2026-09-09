@@ -1,0 +1,49 @@
+{%- assign pub = include.pub -%}
+<article class="pub-item{% if pub.image %} has-thumb{% endif %}">
+  {%- if pub.image %}
+  <div class="pub-thumb">
+    <img src="{{ pub.image | relative_url }}" alt="Preview figure for {{ pub.title }}">
+  </div>
+  {%- endif %}
+  <div>
+    <h3 class="pub-title">
+      {%- if pub.paper -%}
+      <a href="{{ pub.paper }}">{{ pub.title }}</a>
+      {%- else -%}
+      {{ pub.title }}
+      {%- endif -%}
+    </h3>
+
+    {%- if pub.authors and pub.authors.size > 0 %}
+    <p class="pub-authors">
+      {%- for author in pub.authors -%}
+      {%- if author == site.author -%}<strong>{{ author }}</strong>{%- else -%}{{ author }}{%- endif -%}
+      {%- unless forloop.last %}, {% endunless -%}
+      {%- endfor -%}
+    </p>
+    {%- endif %}
+
+    {%- if pub.type or pub.venue or pub.year %}
+    <p class="pub-venue">
+      {%- if pub.type %}<span class="pub-type">{{ pub.type }}</span>{% endif -%}
+      {%- if pub.venue %}{{ pub.venue }}{% endif -%}
+      {%- if pub.venue and pub.year %}, {% endif -%}
+      {%- if pub.year %}{{ pub.year }}{% endif -%}
+    </p>
+    {%- endif %}
+
+    {%- if pub.description %}
+    <p class="pub-desc">{{ pub.description }}</p>
+    {%- endif %}
+
+    {%- if pub.paper or pub.arxiv or pub.code or pub.project or pub.openreview %}
+    <p class="pub-links">
+      {%- if pub.paper %}<a href="{{ pub.paper }}">Paper</a>{% endif -%}
+      {%- if pub.arxiv %}<a href="{{ pub.arxiv }}">arXiv</a>{% endif -%}
+      {%- if pub.code %}<a href="{{ pub.code }}">Code</a>{% endif -%}
+      {%- if pub.project %}<a href="{{ pub.project }}">Project</a>{% endif -%}
+      {%- if pub.openreview %}<a href="{{ pub.openreview }}">OpenReview</a>{% endif -%}
+    </p>
+    {%- endif %}
+  </div>
+</article>

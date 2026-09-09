@@ -3,5 +3,12 @@ layout: default
 ---
 
 <div class="home">
-  {{ content }}
-</div> 
+  <div class="about-grid">
+    <aside class="about-profile">
+      {% include profile.html %}
+    </aside>
+    <div class="about-main">
+      {{ content }}
+    </div>
+  </div>
+</div>

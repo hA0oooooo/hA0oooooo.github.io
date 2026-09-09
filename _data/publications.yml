@@ -1,0 +1,22 @@
+# One entry per paper, rendered by _includes/publication-item.html and grouped
+# by year (newest first) on the /publication page. Only `title` is required;
+# omitted links are not rendered. `authors` is a list of plain strings -- the
+# name matching `author` in _config.yml is bolded automatically, never add HTML.
+#
+# Fields: title, authors, year, venue, type, image, description,
+#         paper, arxiv, code, project, openreview
+#
+# - title: "An Example Paper Title"
+#   authors: [First Author, Haoyang Chen]
+#   year: 2026
+#   venue: "International Conference on Machine Learning (ICML)"
+#   type: Conference
+#   image: /assets/img/publications/example.png
+#   description: One or two sentences describing the contribution.
+#   paper: https://example.com/paper.pdf
+#   arxiv: https://arxiv.org/abs/0000.00000
+#   code: https://github.com/hA0oooooo/example
+#   project: https://example.com/project
+#   openreview: https://openreview.net/forum?id=example
+
+[]

@@ -1,0 +1,14 @@
+<div class="profile">
+  <img class="profile-avatar" src="{{ site.profile.image | relative_url }}" alt="Portrait of {{ site.profile.name }}">
+
+  <p class="profile-name">{{ site.profile.name }}</p>
+
+  <ul class="profile-contact">
+    {%- for item in site.profile.contact %}
+    <li>
+      <span class="profile-label">{{ item.label }}</span>
+      <a class="profile-value" href="{{ item.link }}">{{ item.value }}</a>
+    </li>
+    {%- endfor %}
+  </ul>
+</div>

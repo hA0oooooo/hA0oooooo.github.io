@@ -1,0 +1,88 @@
+// ---------------------------------------------------------------------------
+// About page: two-column grid with the body text on the left and the profile
+// sidebar on the right. Owns everything rendered by _includes/profile.html.
+// ---------------------------------------------------------------------------
+
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) $profile-width;
+  grid-template-areas: "main profile";
+  gap: $profile-gap;
+  align-items: start;
+}
+
+.about-main {
+  grid-area: main;
+
+  p {
+    margin-bottom: $spacing-unit * 0.62;
+  }
+}
+
+.about-profile {
+  grid-area: profile;
+}
+
+// ---------------------------------------------------------------------------
+// Profile sidebar
+// ---------------------------------------------------------------------------
+.profile-avatar {
+  display: block;
+  width: 100%;
+  max-width: $profile-avatar-max;
+  height: auto;
+  border-radius: 4px;
+  margin-bottom: $spacing-unit * 0.55;
+}
+
+.profile-name {
+  font-size: $sub-heading-size;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  margin-bottom: 4px;
+}
+
+.profile-contact {
+  list-style: none;
+  margin: $spacing-unit * 0.4 0 0;
+}
+
+.profile-contact li + li {
+  margin-top: $spacing-unit * 0.42;
+}
+
+.profile-label {
+  display: block;
+  font-size: 0.78em;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  margin-bottom: 1px;
+}
+
+.profile-value {
+  font-size: 0.88em;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+// ---------------------------------------------------------------------------
+// Narrow screens: the sidebar stacks above the body text.
+// ---------------------------------------------------------------------------
+@include media-query($on-laptop) {
+  .about-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "profile"
+      "main";
+    gap: $spacing-unit * 1.1;
+  }
+
+  .about-profile {
+    max-width: 340px;
+  }
+
+  .profile-avatar {
+    max-width: 180px;
+  }
+}

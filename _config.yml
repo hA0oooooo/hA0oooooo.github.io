@@ -1,91 +1,50 @@
-# For technical reasons, this file is *NOT* reloaded automatically when you use
-# 'bundle exec jekyll serve'. If you change this file, please restart the server process.
+# Changing this file requires restarting the local server.
 
 title: Haoyang Chen
-# description: >- # this means to ignore newlines until "baseurl:"
-#   Bay is a minimal Jekyll Theme.
-baseurl: "" # the subpath of the site
-url: "https://hA0oooooo.github.io" 
+author: Haoyang Chen
+description: >-
+  Personal academic homepage of Haoyang Chen, an undergraduate student in Data
+  Science at the School of Data Science, Fudan University.
+baseurl: ""
+url: "https://hA0oooooo.github.io"
 og_image: /assets/img/profile.jpg
 
+# `url` is matched against page.url to mark the active nav entry.
 header:
   pages:
     - name: About
-      slug: /
+      url: /
     - name: Experience
-    - name: Publication
+      url: /experience
+    - name: Publications
+      url: /publication
     - name: Blog
+      url: /blog
 
-footer:
-  show_powered_by: false
+# Rendered by _includes/profile.html in the About sidebar.
+profile:
+  image: /assets/img/profile.jpg
+  name: Haoyang Chen
   contact:
-    - name: Email
+    - label: Email
       value: haoyangchen23@m.fudan.edu.cn
       link: mailto:haoyangchen23@m.fudan.edu.cn
+    - label: GitHub
+      value: hA0oooooo
+      link: https://github.com/hA0oooooo
 
-  follow:
-    - name: zhihu-1
-      link: https://www.zhihu.com/people/ri-guang-47-4
-      value: "hYdraijk"
-
-  link: []
-
-# Build settings
-markdown: kramdown
 sass:
-    style: :compressed
+  style: :compressed
+
 plugins:
   - jekyll-feed
   - jekyll-sitemap
 
-# Google analytics
-google_analytics: UA-NNNNNNNN-N
-
-# Optional features
-future: false
-highlighter: rouge
-markdown: kramdown
-gist:
-  noscript: false
-
-kramdown:
-  auto_ids: true
-  footnote_nr: 1
-  entity_output: as_char
-  toc_levels: 1..6
-  smart_quotes: lsquo,rsquo,ldquo,rdquo
-  enable_coderay: false
-
-include:
-  - .htaccess
-  - _pages
-
 exclude:
-  - "*.sublime-project"
-  - "*.sublime-workspace"
-  - vendor
-  - .asset-cache
-  - .bundle
-  - .jekyll-assets-cache
-  - .sass-cache
-  - assets/js/plugins
-  - assets/js/_main.js
-  - assets/js/vendor
-  - Capfile
-  - CHANGELOG
-  - config
   - Gemfile
-  - Gruntfile.js
-  - gulpfile.js
-  - LICENSE
-  - log
-  - node_modules
-  - package.json
-  - Rakefile
-  - README
-  - tmp
-
-plugins_dir:
-  - jekyll-paginate
-  - jekyll-sitemap
-  - jekyll-gist
+  - Gemfile.lock
+  - AGENTS.md
+  - vendor
+  - .bundle
+  - .qoder
+  - .sass-cache

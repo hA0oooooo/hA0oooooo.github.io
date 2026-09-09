@@ -1,134 +1,142 @@
-// 网站头部
+// ---------------------------------------------------------------------------
+// Header. This is the single implementation of .site-header; the legacy
+// float-based version and its 5px dark top border have been removed.
+// ---------------------------------------------------------------------------
+
 .site-header {
-  background-color: $header-bg;
-  border-bottom: 1px solid $header-border;
-  min-height: $header-height;
   position: sticky;
   top: 0;
   z-index: 100;
-  backdrop-filter: blur(10px);
-  
-  .site-header-inner {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    height: $header-height;
-  }
+  background-color: $header-bg;
+  -webkit-backdrop-filter: saturate(180%) blur(10px);
+  backdrop-filter: saturate(180%) blur(10px);
+  border-bottom: 1px solid $border-color;
 }
 
-// 网站标题
+.site-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-unit;
+  min-height: $header-height;
+}
+
 .site-title {
-  font-size: 1.5em;
+  font-size: $site-title-size;
   font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
   color: $text-color;
-  letter-spacing: -0.5px;
-  
+}
+
+.site-nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+// Checkbox that drives the narrow-screen menu. Pure CSS, no JavaScript.
+.nav-trigger {
+  display: none;
+}
+
+.menu-icon {
+  display: none;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+}
+
+.page-link {
+  display: block;
+  padding: 6px 0;
+  font-size: $nav-font-size;
+  color: $text-color;
+  white-space: nowrap;
+
+  &:visited {
+    color: $text-color;
+  }
+
   &:hover {
     color: $brand-color;
     text-decoration: none;
   }
+
+  &.active {
+    color: $brand-color;
+    font-weight: 600;
+  }
 }
 
-// 导航菜单
-.site-nav {
-  .nav-trigger {
-    display: none;
-  }
-  
+.page-link + .page-link {
+  margin-left: $spacing-unit;
+}
+
+// ---------------------------------------------------------------------------
+// Narrow screens
+// ---------------------------------------------------------------------------
+@include media-query($on-mobile) {
   .menu-icon {
-    display: none;
-  }
-  
-  .page-link {
-    color: $text-color;
-    font-weight: 500;
-    margin-left: 2rem;
-    position: relative;
-    @include transition();
-    
-    &:hover {
-      color: $brand-color;
-      text-decoration: none;
+    display: block;
+    width: 40px;
+    height: 40px;
+    padding: 11px 10px;
+    cursor: pointer;
+    text-align: center;
+
+    > svg {
+      display: block;
+      width: 20px;
+      height: 17px;
     }
-    
-    &.active {
-      color: $brand-color;
-      
-      &::after {
-        content: '';
-        position: absolute;
-        bottom: -8px;
-        left: 0;
-        width: 100%;
-        height: 2px;
-        background-color: $brand-color;
-      }
+
+    path {
+      fill: $text-color;
     }
   }
-  
-  // 移动端菜单
-  @include media-query($on-mobile) {
+
+  // Sits on top of the label so the checkbox still receives the tap.
+  .nav-trigger {
+    display: block;
     position: absolute;
-    top: $header-height;
+    top: 50%;
     right: 0;
+    width: 40px;
+    height: 40px;
+    margin-top: -20px;
+    cursor: pointer;
+    opacity: 0;
+  }
+
+  .trigger {
+    display: none;
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 190px;
+    padding: 8px 18px;
     background-color: $background-color;
     border: 1px solid $border-color;
-    border-radius: 5px;
-    text-align: right;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-    
-    .nav-trigger {
-      display: block;
-      position: absolute;
-      top: -$header-height;
-      right: $spacing-unit;
-      width: 36px;
-      height: 36px;
-      z-index: 2;
-      cursor: pointer;
-      opacity: 0;
-    }
-    
-    .menu-icon {
-      display: block;
-      position: absolute;
-      top: -$header-height + 15px;
-      right: $spacing-unit + 9px;
-      width: 18px;
-      height: 15px;
-      z-index: 1;
-      cursor: pointer;
-      
-      svg {
-        fill: $text-color;
-      }
-    }
-    
-    .trigger {
-      clear: both;
-      display: none;
-      background-color: $background-color;
-      min-width: 200px;
-      padding: $spacing-unit / 2;
-    }
-    
-    .nav-trigger:checked ~ .trigger {
-      display: block;
-    }
-    
-    .page-link {
-      display: block;
-      padding: $spacing-unit / 4 0;
-      margin-left: 0;
-      color: $text-color;
-      
-      &:not(:last-child) {
-        border-bottom: 1px solid $border-color;
-      }
-      
-      &.active::after {
-        display: none;
-      }
-    }
+    border-radius: 4px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
   }
-} 
+
+  .nav-trigger:checked ~ .trigger {
+    display: flex;
+  }
+
+  .page-link {
+    padding: 8px 0;
+    width: 100%;
+  }
+
+  .page-link + .page-link {
+    margin-left: 0;
+    border-top: 1px solid $border-color;
+  }
+}

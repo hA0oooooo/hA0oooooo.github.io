@@ -1,0 +1,13 @@
+---
+# Front matter tells Jekyll to run this file through the Sass compiler.
+# The compiled output is assets/css/main.css, which _includes/head.html links.
+---
+@charset "utf-8";
+
+@import "variables";
+@import "base";
+@import "header";
+@import "profile";
+@import "pages";
+@import "publications";
+@import "footer";

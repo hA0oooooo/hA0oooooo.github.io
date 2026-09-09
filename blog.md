@@ -1,10 +1,14 @@
 ---
-layout: default
+layout: page
 title: Blog
 slug: /blog
 ---
-## Blog
 
-{% for post in site.posts %}
-**{{ post.date | date: "%Y-%m-%d" }}**  [{{ post.title }}]({{ post.url | prepend: site.baseurl }})
-{% endfor %} 
+<ul class="blog-list">
+  {%- for post in site.posts %}
+  <li>
+    <span class="blog-date">{{ post.date | date: "%Y-%m-%d" }}</span>
+    <a class="blog-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+  </li>
+  {%- endfor %}
+</ul>
