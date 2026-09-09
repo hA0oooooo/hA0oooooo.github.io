@@ -46,5 +46,4 @@ exclude:
   - AGENTS.md
   - vendor
   - .bundle
-  - .qoder
   - .sass-cache
